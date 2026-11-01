@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --black: var(--tui-text-primary);
+  --white: var(--tui-text-primary-on-accent-1);
+
+  --blue: #3b82ff;
+  --light-blue: #359bde;
+  --aqua: #2fb4bc;
+  --green: #22e579;
+  --light-green: #28cc9b;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span {
+    margin: 0;
+  }
+}
