@@ -1,0 +1,49 @@
+@if (!isOpen()) {
+  <div class="sidebar">
+    <button
+      appearance="flat-grayscale"
+      tuiIconButton
+      type="button"
+      size="m"
+      iconStart="panel-left"
+      (click)="isOpen.set(!isOpen())"
+      tuiHint="Закрыть меню"
+      tuiHintDirection="end"
+      tuiHintAppearance="floating"
+    ></button>
+  </div>
+} @else {
+  <div class="sidebar opened">
+    <header>
+      <a class="logo-wrapper" routerLink="/">
+        <tui-icon icon="leaf" class="logo"></tui-icon>
+        <h1>{{ appName }}</h1>
+      </a>
+      <button
+        appearance="flat-grayscale"
+        tuiIconButton
+        type="button"
+        size="m"
+        iconStart="panel-left"
+        (click)="isOpen.set(!isOpen())"
+        tuiHint="Открыть меню"
+        tuiHintDirection="end"
+        tuiHintAppearance="floating"
+      >
+        Открыть меню
+      </button>
+    </header>
+
+    <nav>
+      <a routerLink="/nutrition" routerLinkActive="active">Питание</a>
+    </nav>
+
+    <footer>
+      <!-- аватар + имя пользователя + кнопка настроек -->
+    </footer>
+  </div>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+}
