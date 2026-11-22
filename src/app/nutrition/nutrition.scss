@@ -1,0 +1,50 @@
+:host {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.meals {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.features-wrapper {
+    display: grid;
+    gap: 1rem;
+
+    .parameters,
+    .food {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .food {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .indicators {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 1rem;
+        align-items: center;
+
+        & .values-wrapper {
+            display: grid;
+            inline-size: 12rem;
+            justify-self: center;
+            justify-content: space-around;
+            grid-template-columns: repeat(4, auto);
+        }
+
+        &_recomended {
+        }
+
+        &_final {
+        }
+    }
+}

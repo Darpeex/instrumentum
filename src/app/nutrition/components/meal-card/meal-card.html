@@ -1,0 +1,59 @@
+<div class="header">
+    <div class="about">
+        <h4 class="title">Завтрак</h4>
+        <!-- можно редактировать -->
+        <span class="time">6:30</span>
+        <!-- можно редактировать -->
+    </div>
+
+    <div class="pfcc">
+        <span class="proteins">1</span>
+        <span class="fats">2</span>
+        <span class="carbohydrates">3</span>
+        <span class="calories">4</span>
+    </div>
+</div>
+
+<!-- @for(foods){} -->
+<h5 class="title">Питание</h5>
+<div class="food">
+    <tui-textfield
+        tuiChevron
+        tuiTextfieldSize="s"
+        [tuiTextfieldCleaner]="false"
+    >
+        <input
+            placeholder="Выберите продукт"
+            tuiSelect
+            [formField]="mealForm"
+        />
+
+        <tui-data-list-wrapper
+            *tuiDropdown
+            [items]="foods"
+        />
+    </tui-textfield>
+
+    <tui-textfield tuiTextfieldSize="s">
+        <input placeholder="Укажите вес" />
+    </tui-textfield>
+
+    <tui-textfield
+        tuiChevron
+        tuiTextfieldSize="s"
+        [tuiTextfieldCleaner]="false"
+    >
+        <input
+            placeholder="Введите количество"
+            tuiSelect
+            [formField]="mealForm"
+        />
+
+        <tui-data-list-wrapper
+            *tuiDropdown
+            [items]="foods"
+        />
+    </tui-textfield>
+
+    <!-- <app-pfcc [proteins]="mealForm()..proteins * weigth * count" [fats]="fats" [carbohydrates]="carbohydrates" [calories]="calories"></app-pfcc> -->
+</div>

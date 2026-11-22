@@ -1,49 +1,73 @@
-@if (!isOpen()) {
-  <div class="sidebar">
-    <button
-      appearance="flat-grayscale"
-      tuiIconButton
-      type="button"
-      size="m"
-      iconStart="panel-left"
-      (click)="isOpen.set(!isOpen())"
-      tuiHint="Закрыть меню"
-      tuiHintDirection="end"
-      tuiHintAppearance="floating"
-    ></button>
-  </div>
-} @else {
-  <div class="sidebar opened">
-    <header>
-      <a class="logo-wrapper" routerLink="/">
-        <tui-icon icon="leaf" class="logo"></tui-icon>
-        <h1>{{ appName }}</h1>
-      </a>
-      <button
-        appearance="flat-grayscale"
-        tuiIconButton
-        type="button"
-        size="m"
-        iconStart="panel-left"
-        (click)="isOpen.set(!isOpen())"
-        tuiHint="Открыть меню"
-        tuiHintDirection="end"
-        tuiHintAppearance="floating"
-      >
-        Открыть меню
-      </button>
-    </header>
+<div
+    class="sidebar"
+    [class.opened]="isOpen()"
+>
+    @if (!isOpen()) {
+        <button
+            appearance="flat-grayscale"
+            iconStart="panel-left"
+            size="m"
+            tuiHint="Закрыть меню"
+            tuiHintAppearance="floating"
+            tuiHintDirection="end"
+            tuiIconButton
+            type="button"
+            (click)="isOpen.set(!isOpen())"
+        ></button>
+    } @else {
+        <header>
+            <a
+                routerLink="/"
+                class="logo-wrapper"
+            >
+                <tui-icon
+                    icon="leaf"
+                    class="logo"
+                />
+                <h1>{{ appName }}</h1>
+            </a>
+            <button
+                appearance="flat-grayscale"
+                iconStart="panel-left"
+                size="m"
+                tuiHint="Открыть меню"
+                tuiHintAppearance="floating"
+                tuiHintDirection="end"
+                tuiIconButton
+                type="button"
+                (click)="isOpen.set(!isOpen())"
+            ></button>
+        </header>
 
-    <nav>
-      <a routerLink="/nutrition" routerLinkActive="active">Питание</a>
-    </nav>
+        <nav>
+            <a
+                routerLink="/nutrition"
+                routerLinkActive="active"
+            >
+                Питание
+            </a>
+        </nav>
 
-    <footer>
-      <!-- аватар + имя пользователя + кнопка настроек -->
-    </footer>
-  </div>
+        <footer>
+            <div class="user-wrapper">
+                <div tuiAvatar="user"></div>
+                <span>Пользователь</span>
+            </div>
 
-  <main class="content">
+            <button
+                appearance="flat-grayscale"
+                iconStart="settings"
+                size="m"
+                tuiHint="Настройки"
+                tuiHintAppearance="floating"
+                tuiHintDirection="end"
+                tuiIconButton
+                type="button"
+            ></button>
+        </footer>
+    }
+</div>
+
+<main class="content">
     <router-outlet />
-  </main>
-}
+</main>

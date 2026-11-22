@@ -1,0 +1,57 @@
+<form
+    class="form-wrapper island"
+    [formRoot]="signInForm"
+    (submit)="signIn()"
+>
+    <div class="title-wrapper">
+        <tui-icon icon="leaf" />
+        <h2 class="title">Вход</h2>
+    </div>
+
+    <div>
+        <tui-textfield>
+            <label tuiLabel>Логин</label>
+            <input
+                placeholder="Введите логин"
+                tuiInput
+                [formField]="signInForm.login"
+            />
+        </tui-textfield>
+        <tui-error [formField]="signInForm.login" />
+    </div>
+
+    <div>
+        <tui-textfield>
+            <label tuiLabel>Пароль</label>
+            <input
+                placeholder="Введите пароль"
+                tuiInput
+                [formField]="signInForm.password"
+                [type]="isShown() ? 'text' : 'password'"
+            />
+
+            <button
+                tuiIconButton
+                type="button"
+                [iconStart]="isShown() ? 'eye-off' : 'eye'"
+                (click)="isShown.set(!isShown())"
+            >{{isShown() ? 'Скрыть': 'Показать'}}</button>
+        </tui-textfield>
+        <tui-error [formField]="signInForm.password" />
+    </div>
+
+    <button
+        size="m"
+        tuiButton
+        type="submit"
+    >
+        Войти
+    </button>
+
+    <div class="sign-up-wrapper">
+        <span>
+            Ещё нет аккаунта?
+            <a>Регистрация</a>
+        </span>
+    </div>
+</form>
