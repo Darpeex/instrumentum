@@ -1,0 +1,13 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "always",
+        "source.fixAll.stylelint": "always",
+        "source.organizeImports": "never"
+    },
+    "eslint.useFlatConfig": true,
+    "eslint.validate": ["javascript", "typescript", "html"],
+    "stylelint.validate": ["css", "scss", "less"],
+    "prettier.requireConfig": true
+}
