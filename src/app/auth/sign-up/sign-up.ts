@@ -9,8 +9,6 @@ import {
 } from '@angular/forms/signals';
 import {TuiButton, TuiError, TuiIcon, TuiInput} from '@taiga-ui/core';
 
-import {MIN_LENGTH, REQUIRED_FIELD} from '../../constants/messages';
-
 interface Credentials {
     login: string;
     password: string;
@@ -18,11 +16,12 @@ interface Credentials {
 }
 const initialCredentials: Credentials = {login: '', password: '', confirmPassword: ''};
 const credentialsSchema = schema<Credentials>((path) => {
-    required(path.login, {message: REQUIRED_FIELD});
-    required(path.confirmPassword, {message: REQUIRED_FIELD});
-    required(path.password, {message: REQUIRED_FIELD});
-    minLength(path.password, 8, {message: MIN_LENGTH(8)});
-    required(path.login, {message: REQUIRED_FIELD}); // проверка на соответствие первому паролю и сообщение
+    required(path.login);
+
+    required(path.password);
+    minLength(path.password, 8);
+
+    required(path.confirmPassword);
 });
 
 @Component({
