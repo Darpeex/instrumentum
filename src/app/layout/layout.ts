@@ -1,17 +1,33 @@
 import {Component, signal} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
-import {TuiButton, TuiHint, TuiIcon} from '@taiga-ui/core';
-import {TuiAvatar} from '@taiga-ui/kit';
-
-import {appName} from '../shared/constants/labels';
+import {
+    TuiButton,
+    TuiDataList,
+    TuiDropdown,
+    TuiHint,
+    TuiIcon,
+    TuiScrollbar,
+} from '@taiga-ui/core';
 
 @Component({
     selector: 'app-layout',
-    imports: [RouterOutlet, TuiAvatar, TuiButton, TuiHint, TuiIcon],
+    imports: [
+        RouterOutlet,
+        TuiButton,
+        TuiDataList,
+        TuiDropdown,
+        TuiHint,
+        TuiIcon,
+        TuiScrollbar,
+    ],
     templateUrl: './layout.html',
     styleUrl: './layout.scss',
 })
 export class Layout {
+    protected readonly sections = ['Списки'];
     protected readonly isOpen = signal(false);
-    protected appName = appName;
+
+    protected open(): void {
+        this.isOpen.set(false);
+    }
 }

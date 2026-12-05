@@ -9,7 +9,7 @@ export const routes: Routes = [
             {
                 path: 'lists',
                 title: 'Списки',
-                loadChildren: async () => import('./lists/list').then((m) => m.List),
+                loadComponent: async () => import('./lists/list').then((m) => m.List),
             },
         ],
     },

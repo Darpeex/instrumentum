@@ -1,73 +1,55 @@
-<div
-    class="sidebar"
-    [class.opened]="isOpen()"
->
-    @if (!isOpen()) {
-        <button
-            appearance="flat-grayscale"
-            iconStart="panel-left"
-            size="m"
-            tuiHint="Открыть меню"
-            tuiHintAppearance="floating"
-            tuiHintDirection="end"
-            tuiIconButton
-            type="button"
-            (click)="isOpen.set(!isOpen())"
-        ></button>
-    } @else {
-        <header>
-            <a
-                routerLink="/"
-                class="logo-wrapper"
-            >
-                <tui-icon
-                    icon="leaf"
-                    class="logo"
-                />
-                <h1>{{ appName }}</h1>
-            </a>
-            <button
-                appearance="flat-grayscale"
-                iconStart="panel-left"
-                size="m"
-                tuiHint="Закрыть меню"
-                tuiHintAppearance="floating"
-                tuiHintDirection="end"
-                tuiIconButton
-                type="button"
-                (click)="isOpen.set(!isOpen())"
-            ></button>
-        </header>
+<header>
+    <a routerLink="/">
+        <tui-icon
+            icon="leaf"
+            class="logo"
+        />
+    </a>
+    <button
+        appearance="outline"
+        iconStart="menu"
+        size="m"
+        tuiIconButton
+        type="button"
+        [tuiAppearanceState]="isOpen() ? 'active' : null"
+        [tuiDropdown]="dropdown"
+        [tuiDropdownOpen]="isOpen()"
+        [tuiDropdownSided]="true"
+    >
+        Меню
+    </button>
+    <ng-template
+        #dropdown
+        let-close
+    >
+        <tui-data-list>
+            <tui-opt-group>
+                @for (section of sections; track section) {
+                    <button
+                        tuiOption
+                        type="button"
+                        (click)="open()"
+                    >
+                        {{ section }}
+                    </button>
+                }
+            </tui-opt-group>
+            <hr />
+            <tui-opt-group>
+                <button
+                    tuiOption
+                    type="button"
+                    (click)="close()"
+                >
+                    Личный кабинет
+                </button>
+            </tui-opt-group>
+        </tui-data-list>
+    </ng-template>
+</header>
 
-        <nav>
-            <a
-                routerLink="/nutrition"
-                routerLinkActive="active"
-            >
-                Питание
-            </a>
-        </nav>
-
-        <footer>
-            <div class="user-wrapper">
-                <div tuiAvatar="user"></div>
-                <span>Пользователь</span>
-            </div>
-
-            <button
-                appearance="flat-grayscale"
-                iconStart="settings"
-                size="m"
-                tuiHint="Настройки"
-                tuiHintAppearance="floating"
-                tuiHintDirection="end"
-                tuiIconButton
-                type="button"
-            ></button>
-        </footer>
-    }
-</div>
-
-<main class="content">
-    <router-outlet />
+<main class="content island">
+    <tui-scrollbar class="scrollbar">
+        <router-outlet />
+    </tui-scrollbar>
 </main>
